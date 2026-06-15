@@ -3,26 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Move Button</title>
     <style>
-        button{
-            width: 50px;
+        button {
+            width: 80px;
             height: 50px;
             background-color: grey;
-
+            position: relative;
         }
     </style>
 </head>
 <body>
 
-    <button>click me</button>
+    <button id="btn">click me</button>
+
     <script>
-        let box = document.getElementsByTagName("button")
-    let move=0    
-        box[0].addEventListener("mouseover",function(){
-            move+=200
-            box[0].style.marginLeft = move + "px";
-        }) 
+        let btn = document.getElementById("btn");
+
+        let position = 0;
+        let direction = 1; // 1 = right, -1 = left
+
+        btn.addEventListener("mouseover", function () {
+            // change direction when hitting limits
+            if (position >= 300) {
+                direction = -1;
+            } else if (position <= 0) {
+                direction = 1;
+            }
+
+            position += 50 * direction;
+            btn.style.left = position + "px";
+        });
     </script>
+
 </body>
 </html>
